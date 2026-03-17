@@ -1,8 +1,8 @@
 package com.example.todo;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,14 +14,14 @@ public class TodoItem implements Serializable {
     private LocalDateTime createdAt;
 
     private int internalId = 0;
-    private Map metadata = new HashMap();
+    private Map<String, Object> metadata = new HashMap<>();
 
     public TodoItem(String title, String description) {
         this.title = title;
         this.description = description;
         this.isCompleted = false;
         this.createdAt = LocalDateTime.now();
-        this.metadata.put("legacyDate", new Date("Jan 1, 2024"));
+        this.metadata.put("legacyDate", LocalDate.of(2024, 1, 1));
     }
 
     public String getTitle() {
